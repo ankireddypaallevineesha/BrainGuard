@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result - BrainStroke</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <section class="result-section">
+        {% if error %}
+            <h2 class="error-message">{{ error }}</h2>
+        {% else %}
+            <h2>Prediction Result</h2>
+            {% if preview_image %}
+                <img src="{{ preview_image }}" alt="Preview Image">
+            {% endif %}
+
+            <p><strong>Class:</strong> 
+                <span class="prediction-output pred-{{ pred_class }}">{{ pred_class }}</span>
+            </p>
+            
+            <p><strong>Confidence:</strong> {{ confidence }}%</p>
+            <p><strong>Time Taken:</strong> {{ time_taken }}s</p>
+            <p><strong>Selected Features:</strong> {{ features }}</p>
+        {% endif %}
+        <br>
+        <a href="{{ url_for('home') }}" class="contact-btn">← Back to Home</a>
+    </section>
+</body>
+</html>
